@@ -1,0 +1,4 @@
+# 本地工具/凭据，勿入库
+.workbuddy/
+.DS_Store
+Thumbs.db
