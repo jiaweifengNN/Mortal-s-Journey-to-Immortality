@@ -685,10 +685,18 @@ function wantBadge(s){
   return '<span class="badge b-once">'+esc(s||'—')+'</span>';
 }
 var WORDER={'欲购':0,'观望':1,'已购':2};
+var WBLIND_KEY='盲盒·手办';
+function isBlindToy(w){
+  var t=w.t||'';
+  return t.indexOf('盲盒')>=0||t.indexOf('手办')>=0||t.indexOf('模型')>=0||t.indexOf('拼装')>=0;
+}
 function renderWants(){
   var qs=curWQ.trim().toLowerCase();
   var list=wants.filter(function(w){
-    if(curWant!=='全部'&&w.s!==curWant)return false;
+    if(curWant!=='全部'){
+      if(curWant===WBLIND_KEY){ if(!isBlindToy(w))return false; }
+      else if(w.s!==curWant) return false;
+    }
     var hay=((w.n||'')+' '+(w.t||'')+' '+(w.s||'')+' '+(w.note||'')+' '+(w.date||'')).toLowerCase();
     return !(qs&&hay.indexOf(qs)<0);
   });
@@ -712,10 +720,12 @@ function renderWants(){
 (function(){
   var ws=['全部','欲购','观望','已购'],cnt={};
   wants.forEach(function(w){cnt[w.s]=(cnt[w.s]||0)+1});
+  var blindN=wants.filter(isBlindToy).length;
   $('#wantTabs').innerHTML=ws.map(function(s){
     return '<div class="chip'+(s==='全部'?' on':'')+'" data-want="'+s+'">'+s
       +' <span style="opacity:.6;font-size:11px">'+(s==='全部'?wants.length:(cnt[s]||0))+'</span></div>';
-  }).join('');
+  }).join('')+(blindN?('<div class="chip" data-want="'+WBLIND_KEY+'" style="border-color:var(--cinnabar);color:var(--cinnabar-hi)">'+WBLIND_KEY
+      +' <span style="opacity:.6;font-size:11px">'+blindN+'</span></div>'):'');
   $$('#wantTabs .chip').forEach(function(c){
     c.addEventListener('click',function(){
       $$('#wantTabs .chip').forEach(function(x){x.classList.remove('on')});
