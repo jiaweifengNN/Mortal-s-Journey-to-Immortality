@@ -2,3 +2,6 @@
 .workbuddy/
 .DS_Store
 Thumbs.db
+
+# 衣履阁私人原始素材（真人照、身体数据、未去脸原图），永不入库
+attire/.private/

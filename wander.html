@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>卷三 · 云游录 · 凡人修仙传</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%23b3402e'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23f5efe0' font-family='KaiTi,serif'>仙</text></svg>">
+<script>window._AMapSecurityConfig={securityJsCode:"2c66b1ef058cf8b618c881de88edd58b"}</script>
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body>
+<div id="qi"></div>
+
+<nav>
+  <div class="mini-seal">仙</div>
+  <div class="brand">凡人修仙传<small>吾之仙途</small></div>
+  <div class="links">
+    <a href="index.html">卷首</a>
+    <a href="logs.html">修行日志</a>
+    <a href="food.html">灵膳录</a>
+    <a href="wander.html" class="act" aria-current="page">云游录</a>
+    <a href="body.html">肉身境</a>
+  </div>
+</nav>
+
+<!-- ============ 卷三 · 云游录 ============ -->
+<section id="wander">
+  <div class="chapter-head reveal">
+    <span class="no">卷三</span><h2>云游录</h2><span class="en">WANDER · WISHES &amp; FOOTPRINTS</span>
+  </div>
+  <p class="chapter-desc reveal">身未动，心已远。凡人所求，不过行囊中一二件法器、舆图上三五处远方。<b id="wanderDescN"></b></p>
+
+  <!-- 其一 · 蓄宝阁 -->
+  <div class="subhead reveal"><span class="subno">其一</span><h3>蓄宝阁 · 欲购法器</h3><span class="suben">GEAR VAULT</span></div>
+  <p class="subdesc reveal">平时想买的、未来可能要买的，皆收于此阁；购得之日，移入「已购」。</p>
+  <a class="attire-gate reveal" href="./attire/index.html" aria-label="进入蓄宝阁衣履分阁 · 衣履阁">
+    <span class="gate-seal" aria-hidden="true">履</span>
+    <span class="gate-main">
+      <span class="gate-kicker">蓄宝阁 · 衣履分阁</span>
+      <strong>衣履阁 · 衣裤鞋履试炼</strong>
+      <span class="gate-desc">成衣尺码区间、候选对比与三色裤装搭配；公开版仅商品信息、成衣尺寸、价格与配色小卡。</span>
+    </span>
+    <span class="gate-side">
+      <span class="gate-stats" id="attireGateStats" aria-label="衣履阁状态统计"></span>
+      <span class="gate-go">入阁 →</span>
+    </span>
+  </a>
+  <div class="food-tabs reveal" id="wantTabs"></div>
+  <div class="food-tools reveal">
+    <div class="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#c8a35f" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="wantSearch" type="text" placeholder="探查法器名号…（名称 / 类别 / 备注）">
+    </div>
+    <span class="count-note" id="wantCount"></span>
+  </div>
+  <div class="food-wrap reveal"><div class="food-scroll">
+    <table class="food-table"><thead id="wantHead"></thead><tbody id="wantGrid"></tbody></table>
+  </div></div>
+
+  <div class="hr-gold reveal"></div>
+
+  <!-- 其二 · 云游图 -->
+  <div class="subhead reveal"><span class="subno">其二</span><h3>云游图 · 足迹舆图</h3><span class="suben">FOOTPRINT MAP</span></div>
+  <p class="subdesc reveal">凡足之所至，皆以金珠标记；心向往之处，朱圈以待。点之可查其录。<b id="mapDescN"></b></p>
+  <div class="map-wrap reveal" id="mapBox">
+    <div id="tmap"></div>
+    <div id="tmapFall"><b>地图未能加载（当前环境可能离线）</b><span>—— 仙途茫茫，后土未应 ——</span></div>
+  </div>
+  <div class="map-legend reveal">
+    <span class="lg-home"><i></i>洞府 · 武汉</span>
+    <span class="lg-went"><i></i>已至 · 足迹</span>
+    <span class="lg-want"><i></i>心向往之</span>
+  </div>
+  <p class="map-note reveal">—— 高德地图 · 可缩放探查云游足迹 ——</p>
+  <div class="food-tabs reveal" id="placeTabs" style="margin-top:22px"></div>
+  <div class="food-tools reveal">
+    <div class="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#c8a35f" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="placeSearch" type="text" placeholder="探查去处名号…（去处 / 所在 / 见闻）">
+    </div>
+    <span class="count-note" id="placeCount"></span>
+  </div>
+  <div class="food-wrap reveal"><div class="food-scroll">
+    <table class="food-table"><thead id="placeHead"></thead><tbody id="placeGrid"></tbody></table>
+  </div></div>
+</section>
+
+<footer>
+  <div class="fin">卷 终</div>
+  <div class="motto">大道三千 · 吾只取一瓢饮</div>
+  <div class="mini-seal2">仙途</div>
+  <a class="footer-home" href="index.html">← 回卷首目录</a>
+  <div class="src">数据源：人生日志（2023–2026）· 武汉美食地图（探店版）· 云游足迹（舆图示意）<br>凡人修仙传 · 吾之仙途 —— 记于红尘</div>
+</footer>
+
+<script src="assets/common.js"></script>
+<script src="data/wander-data.js"></script>
+<script src="attire/attire-data.js"></script>
+<script src="assets/wander.js"></script>
+</body>
+</html>
