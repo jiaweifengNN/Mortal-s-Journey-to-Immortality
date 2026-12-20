@@ -1,2 +1,2 @@
 /* 自动生成：卷首页轻量摘要（不含业务明细）。 */
-window.SUMMARY_DATA = {"generatedFrom":"data.js","latestLog":"2026-12-19","logs":317,"logDays":300,"foodLogDays":167,"eaten":181,"backup":143,"shops":324,"logFoodRows":92,"recCount":65,"wants":48,"wantCounts":{"已购":10,"欲购":35,"观望":3},"places":43,"went":43,"wish":0,"attire":{"total":15,"counts":{"owned":1,"shortlist":5,"reject":9}}};
+window.SUMMARY_DATA = {"generatedFrom":"data.js","latestLog":"2026-12-20","logs":318,"logDays":301,"foodLogDays":167,"eaten":181,"backup":143,"shops":324,"logFoodRows":92,"recCount":65,"wants":51,"wantCounts":{"已购":13,"欲购":35,"观望":3},"places":44,"went":44,"wish":0,"attire":{"total":15,"counts":{"owned":1,"shortlist":5,"reject":9}}};
