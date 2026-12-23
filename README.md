@@ -12,7 +12,7 @@
 | 卷一 | 修行日志 | `logs.html` | 人生日志（每日干了啥、吃了啥），2023 癸卯年、2024 甲辰年补记；2025 乙巳年 · 炼气期 起 | 持续录入 |
 | 卷二 | 灵膳录 | `food.html` | 美食地图 / 探店记录（按武昌·汉口·汉阳·异地分坊市，含后备名单）与膳迹舆图 | 持续录入 |
 | 卷三 | 云游录 | `wander.html` | 其一「蓄宝阁」：想买 / 观望 / 已购清单，内设二级分阁「衣履阁」（独立页 `attire/index.html`）；其二「云游图」：已至 + 心向往之地点台账，附高德底图足迹舆图（金珠=已至，朱圈=心向往之） | 持续录入 |
-| 卷四 | 肉身境 | `body.html` | 身体状态与注意事项 | 封印中，待启 |
+| 卷四 | 肉身境 | `body.html` | 身高、体重、BMI 与日常锻炼记录 | 已启封，持续录入 |
 
 ## 页面特性
 
@@ -21,6 +21,7 @@
 - 修行日志：按年（癸卯/甲辰补记 / 炼气期 / 筑基期）筛选、按月分卷、全文搜索（“以神识探查”）、灵膳标签
 - 灵膳录：按来源 / 区域筛选、按品阶分级（上品·熟客 / 中品·一晤 / 机缘·未至 / 凶地·勿入）、搜索；自动同步修行日志中的灵膳（同店同日去重，来源可筛选）；膳迹舆图惰性加载
 - 云游录：蓄宝阁（欲购/观望/已购 筛选+搜索）；云游图（高德底图可缩放足迹舆图，地名自动防重叠，悬停显示详情，点击检索台账）；衣履阁入口
+- 肉身境：肉身箓（最新身高、体重、BMI、称量台账）与锻体志（锻体日数、次数、累计时长、每日锻炼台账）；零身体数据时显示待录状态
 - 衣履阁（蓄宝阁二级分阁）：成衣尺码区间、15 件衣履候选（已购 / 待选 / 不考虑）、裤装搭配矩阵；公开版只展示商品信息、成衣尺寸、价格与配色小卡
 - 零依赖：原生 HTML/CSS/JS，无任何外部库；地图为高德 JS API 在线惰性加载（需联网）
 - 旧锚点兼容：`index.html#log`、`#food`、`#wander`、`#body` 会自动跳转到对应独立页面
@@ -49,7 +50,7 @@ Mortal-s-Journey-to-Immortality/
 ├── logs.html               # 卷一 · 修行日志
 ├── food.html               # 卷二 · 灵膳录
 ├── wander.html             # 卷三 · 云游录（蓄宝阁总账 + 衣履阁入口 + 云游图）
-├── body.html               # 卷四 · 肉身境（封印中）
+├── body.html               # 卷四 · 肉身境（已启封：称量与锻体）
 ├── data.js                 # 完整原始数据（总档，页面不再直接加载；只读保留）
 ├── assets/
 │   ├── theme.css           # 共享主题样式
@@ -57,12 +58,14 @@ Mortal-s-Journey-to-Immortality/
 │   ├── home.js             # 卷首摘要与旧锚点跳转
 │   ├── logs.js             # 修行日志渲染与筛选
 │   ├── food.js             # 灵膳录渲染、筛选与膳迹舆图
-│   └── wander.js           # 蓄宝阁、云游图、衣履阁入口统计
+│   ├── wander.js           # 蓄宝阁、云游图、衣履阁入口统计
+│   └── body.js             # 肉身箓、锻体志渲染
 ├── data/                   # 由 tools/build-data-slices.js 从 data.js 自动切片
 │   ├── summary.js          # 卷首轻量摘要（约 0.4 KB）
 │   ├── logs-data.js        # window.LOGS_DATA = { logs }
 │   ├── food-data.js        # window.FOOD_DATA = { eaten, backup }
-│   └── wander-data.js      # window.WANDER_DATA = { wants, places }
+│   ├── wander-data.js      # window.WANDER_DATA = { wants, places }
+│   └── body-data.js        # window.BODY_DATA = { measurements, exercise }
 ├── attire/                 # 蓄宝阁 · 衣履阁（独立静态子页，无需构建）
 │   ├── index.html          # 衣履阁页面
 │   ├── attire-data.js      # 公开数据源：ATTIRE_DATA（商品 / 成衣尺寸 / 价格 / 配色卡 / 搭配）
@@ -92,17 +95,18 @@ Mortal-s-Journey-to-Immortality/
 - 纯 CSS 配色小卡、商品官图/商品实拍图（不含人脸与个人信息）；
 - 经过去脸处理的缩略图、搭配结论与评分类文字。
 
-**禁止入库**：真人试穿照、原脸照片、身体围度、体重、身份/联系方式，以及任何私人笔记原图。私人原始素材一律放本地 `attire/.private/`（已加入 `.gitignore`），不要复制进公开资产目录。
+**禁止入库**：真人试穿照、原脸照片、身体围度、身份/联系方式，以及任何私人笔记原图。私人原始素材一律放本地 `attire/.private/`（已加入 `.gitignore`），不要复制进公开资产目录。（卷四肉身境是本人明确启用的公开记录，不在此限。）
 
 ## 数据更新
 
-**唯一总档仍是根目录 `data.js`（`window.XIUXIAN_DATA = { logs, eaten, backup, wants, places }`）**；本仓库从 `data.js` 只读生成各卷分片，页面按卷加载：
+**唯一总档仍是根目录 `data.js`（`window.XIUXIAN_DATA = { logs, eaten, backup, wants, places, body }`）**；本仓库从 `data.js` 只读生成各卷分片，页面按卷加载：
 
 | 数据分片 | 页面 | 内容 |
 |----------|------|------|
 | `data/logs-data.js` | `logs.html`、`food.html` | `window.LOGS_DATA.logs`（灵膳录合并日志中的灵膳，故也需要） |
 | `data/food-data.js` | `food.html` | `window.FOOD_DATA.eaten` / `.backup` |
 | `data/wander-data.js` | `wander.html` | `window.WANDER_DATA.wants` / `.places` |
+| `data/body-data.js` | `body.html` | `window.BODY_DATA.measurements` / `.exercise` |
 | `data/summary.js` | `index.html`（卷首） | 计数摘要、最近日志日期 |
 | `attire/attire-data.js` | `attire/index.html`、`wander.html`（入口计数） | 衣履阁公开数据 |
 
@@ -117,6 +121,7 @@ Mortal-s-Journey-to-Immortality/
   > `t` 里含「盲盒 / 手办 / 模型 / 拼装」任一关键词的条目会自动归入这个分组（无需单独字段）。
   > 想往这组里加东西，把 `t` 写成 `盲盒`、`手办`、`拼装模型` 之类即可。
 - `places[]`：`{ n: 去处, reg: 所在, s: 已至|心向往之, note: 见闻, date: 游历之日, ll: [经度,纬度], home: 是否洞府 }`
+- `body`：`{ measurements[], exercise[] }`（身高 cm、体重 kg，详见下方肉身境记录格式）
 
 更新流程（不会改动 `data.js` 原档）：
 
@@ -124,7 +129,7 @@ Mortal-s-Journey-to-Immortality/
 node tools/build-data-slices.js
 ```
 
-脚本会重新生成 `data/summary.js`、`data/logs-data.js`、`data/food-data.js`、`data/wander-data.js`，并保留原始 `data.js`。`attire/attire-data.js` 单独手工维护，公开边界见上。
+脚本会重新生成 `data/summary.js`、`data/logs-data.js`、`data/food-data.js`、`data/wander-data.js`、`data/body-data.js`，并保留原始 `data.js`。`attire/attire-data.js` 单独手工维护，公开边界见上。
 
 ### 记录格式约定（日志 `e` 字段）
 
@@ -145,4 +150,21 @@ node tools/build-data-slices.js
 约定：每家店一行标题（**店名 + 时间/件数 + 实付金额**，括号里放非会员价/折扣/积分等），
 其下**每个商品独占一行**、以 `· ` 开头；店与店之间不空行。
 
-卷四“肉身境”解封后，在 `body.html` 的封印区替换为正式内容即可。
+### 肉身境记录格式
+
+`data.js` 的 `body` 对象保持两个数组，页面与切片均从它读取：
+
+```js
+body: {
+  measurements: [
+    { d: '2026-12-22', height: 175, weight: 70, note: '' }
+  ],
+  exercise: [
+    { d: '2026-12-22', name: '快走', minutes: 30, note: '' }
+  ]
+}
+```
+
+- `measurements[]`：`d` 日期；`height` 身高（cm）；`weight` 体重（kg）；`note` 备注。同一次可以只记一项，页面会用此前最近的身高计算体重记录对应的 BMI。
+- `exercise[]`：`d` 日期；`name` 锻体项目（如快走、跑步、力量训练、羽毛球）；`minutes` 分钟数（未知可留空或省略）；`note` 备注。
+- 数组初始为空；录入后由 `tools/build-data-slices.js` 同步到 `data/body-data.js` 与卷首摘要。`body.html` 的“肉身箓”与“锻体志”会自动更新，不需要手改页面。

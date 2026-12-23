@@ -25,14 +25,82 @@
 <!-- ============ 卷四 · 肉身境 ============ -->
 <section id="body">
   <div class="chapter-head reveal">
-    <span class="no">卷四</span><h2>肉身境</h2><span class="en">BODY REALM · SEALED</span>
+    <span class="no">卷四</span><h2>肉身境</h2><span class="en">BODY REALM · UNSEALED</span>
   </div>
-  <p class="chapter-desc reveal">皮囊亦是道器，气血自有乾坤。</p>
-  <div class="sealed reveal">
-    <div class="talisman"><span class="fu">封</span></div>
-    <h3>此卷尚在封印之中</h3>
-    <p>肉身之境，蕴藏周天气血、经脉流转与禁忌诸事。<br>待道友参悟自身，此封自解，届时录入其中。</p>
-    <div class="hint">—— 封印之法，静候其人 ——</div>
+  <p class="chapter-desc reveal">皮囊亦是道器，气血自有乾坤。量身高、称体重、记锻体，皆是修行。</p>
+
+  <div class="body-hero reveal">
+    <div class="body-crest" aria-hidden="true"><span>身</span></div>
+    <div class="body-hero-main">
+      <div class="body-kicker">肉身初录 · 已启封</div>
+      <h3>以身为炉，日日温养</h3>
+      <p>不必求一日千里，只愿筋骨日强、气血常和。每一笔称量与锻体，都会留在这一卷。</p>
+    </div>
+    <div class="body-hero-side">
+      <div class="body-hero-status" id="bodyHeroStatus">尚无记录 · 待落第一笔</div>
+      <div class="body-hero-sub">卷四 · 肉身境</div>
+    </div>
+  </div>
+
+  <div class="subhead reveal">
+    <span class="subno">其一</span>
+    <h3>肉身箓</h3>
+    <span class="suben">MEASUREMENT LEDGER</span>
+  </div>
+  <p class="subdesc reveal">身高与体重的称量记录；最新读数与变化一眼可见。</p>
+
+  <div class="body-stats reveal" id="bodyStats" aria-label="身体数据概览"></div>
+
+  <div class="body-panel reveal">
+    <div class="body-panel-head">
+      <span class="body-panel-title">称量台账</span>
+      <span class="body-count" id="bodyMeasureCount">尚无记录</span>
+    </div>
+    <div class="body-scroll">
+      <table class="body-table">
+        <thead>
+          <tr>
+            <th>日期</th>
+            <th>身高 <small>cm</small></th>
+            <th>体重 <small>kg</small></th>
+            <th>BMI</th>
+            <th>体重变化</th>
+            <th>备注</th>
+          </tr>
+        </thead>
+        <tbody id="bodyMeasureRows"></tbody>
+      </table>
+    </div>
+    <div class="body-note">BMI 仅按身高体重计算，供个人记录参考；未写当日身高时沿用此前最近一笔。</div>
+  </div>
+
+  <div class="subhead reveal">
+    <span class="subno">其二</span>
+    <h3>锻体志</h3>
+    <span class="suben">DAILY PRACTICE</span>
+  </div>
+  <p class="subdesc reveal">日常锻炼，不拘一格。走一段路、举一次铁、打一场球，都算数。</p>
+
+  <div class="body-stats reveal" id="exerciseStats" aria-label="锻体概览"></div>
+
+  <div class="body-panel reveal">
+    <div class="body-panel-head">
+      <span class="body-panel-title">锻体台账</span>
+      <span class="body-count" id="exerciseCount">尚无记录</span>
+    </div>
+    <div class="body-scroll">
+      <table class="body-table body-table-exercise">
+        <thead>
+          <tr>
+            <th>日期</th>
+            <th>锻体项目</th>
+            <th>时长</th>
+            <th>备注</th>
+          </tr>
+        </thead>
+        <tbody id="exerciseRows"></tbody>
+      </table>
+    </div>
   </div>
 </section>
 
@@ -41,10 +109,11 @@
   <div class="motto">大道三千 · 吾只取一瓢饮</div>
   <div class="mini-seal2">仙途</div>
   <a class="footer-home" href="index.html">← 回卷首目录</a>
-  <div class="src">数据源：人生日志（2023–2026）· 武汉美食地图（探店版）· 云游足迹（舆图示意）<br>凡人修仙传 · 吾之仙途 —— 记于红尘</div>
+  <div class="src">数据源：肉身账（身高 · 体重 · 锻体）· 人生日志（2023–2026）· 武汉美食地图（探店版）· 云游足迹（舆图示意）<br>凡人修仙传 · 吾之仙途 —— 记于红尘</div>
 </footer>
 
+<script src="data/body-data.js"></script>
 <script src="assets/common.js"></script>
-<script>XX.initParticles('qi', 12); XX.observeReveals();</script>
+<script src="assets/body.js"></script>
 </body>
 </html>

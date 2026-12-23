@@ -29,6 +29,10 @@
   setText('tocPlaces', S.places);
   setText('tocAttire', S.attire && S.attire.total);
   setText('tocLatest', S.latestLog);
+  var body = S.body || {};
+  setText('tocBodyMeasure', body.measurements);
+  setText('tocBodyExercise', body.exercise);
+  setText('tocBodyLatest', body.latest);
 
   var wc = S.wantCounts || {};
   setHTML('tocWantDetail', '欲购 <b>' + XX.esc(wc['欲购'] || 0) + '</b> · 观望 <b>' + XX.esc(wc['观望'] || 0) + '</b> · 已购 <b>' + XX.esc(wc['已购'] || 0) + '</b>');

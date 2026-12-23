@@ -18,6 +18,9 @@ const D = ctx.window.XIUXIAN_DATA;
 if (!D || !Array.isArray(D.logs) || !Array.isArray(D.eaten) || !Array.isArray(D.backup) || !Array.isArray(D.wants) || !Array.isArray(D.places)) {
   throw new Error('data.js does not contain the expected XIUXIAN_DATA shape');
 }
+if (!D.body || !Array.isArray(D.body.measurements) || !Array.isArray(D.body.exercise)) {
+  throw new Error('data.js body must contain measurements and exercise arrays');
+}
 
 // Load the already-public attire data for summary counts only.
 const actx = { window: {} };
@@ -39,12 +42,14 @@ function safeJson(value) {
 const logsData = { logs: D.logs };
 const foodData = { eaten: D.eaten, backup: D.backup };
 const wanderData = { wants: D.wants, places: D.places };
+const bodyData = { measurements: D.body.measurements, exercise: D.body.exercise };
 
 const header = '/* 自动生成：由 tools/build-data-slices.js 从 data.js 只读切片而来；请勿手改。 */';
 
 write('logs-data.js', header, 'window.LOGS_DATA = ' + safeJson(logsData) + ';');
 write('food-data.js', header, 'window.FOOD_DATA = ' + safeJson(foodData) + ';');
 write('wander-data.js', header, 'window.WANDER_DATA = ' + safeJson(wanderData) + ';');
+write('body-data.js', header, 'window.BODY_DATA = ' + safeJson(bodyData) + ';');
 
 function countFoodDays() {
   return D.logs.filter(l => l.f && l.f.length).length;
@@ -61,6 +66,9 @@ D.wants.forEach(w => { wantCounts[w.s] = (wantCounts[w.s] || 0) + 1; });
 const attireCounts = { owned: 0, shortlist: 0, reject: 0 };
 (attire.items || []).forEach(it => { if (Object.prototype.hasOwnProperty.call(attireCounts, it.status)) attireCounts[it.status]++; });
 const dates = D.logs.map(l => l.d).filter(Boolean).sort();
+const measureDates = D.body.measurements.map(m => m.d).filter(Boolean).sort();
+const exerciseDates = D.body.exercise.map(e => e.d).filter(Boolean).sort();
+const latestBodyDate = measureDates.concat(exerciseDates).sort().pop() || '';
 const summary = {
   generatedFrom: 'data.js',
   latestLog: dates.length ? dates[dates.length - 1] : '',
@@ -77,7 +85,12 @@ const summary = {
   places: D.places.length,
   went: D.places.filter(p => p.s !== '心向往之').length,
   wish: D.places.filter(p => p.s === '心向往之').length,
-  attire: { total: attire.items.length, counts: attireCounts }
+  attire: { total: attire.items.length, counts: attireCounts },
+  body: {
+    measurements: D.body.measurements.length,
+    exercise: D.body.exercise.length,
+    latest: latestBodyDate
+  }
 };
 write('summary.js', '/* 自动生成：卷首页轻量摘要（不含业务明细）。 */', 'window.SUMMARY_DATA = ' + safeJson(summary) + ';');
 
@@ -87,5 +100,7 @@ console.log(JSON.stringify({
   backup: D.backup.length,
   wants: D.wants.length,
   places: D.places.length,
+  bodyMeasurements: D.body.measurements.length,
+  bodyExercise: D.body.exercise.length,
   summary
 }, null, 2));
