@@ -115,7 +115,7 @@
     var stats = [
       { num: c.all, unit: '件', label: '入册衣履', tip: '候选、参照与淘汰同录' },
       { num: c.shortlist, unit: '件', label: '待选', tip: '仍在比较的候补' },
-      { num: c.owned, unit: '件', label: '已购', tip: 'D3303 主力 · 不退货' },
+      { num: c.owned, unit: '件', label: '已购', tip: '已入手 · 附实穿反馈' },
       { num: c.reject, unit: '件', label: '不考虑', tip: '已划去，不再纠结' }
     ];
     box.innerHTML = stats.map(function (s) {

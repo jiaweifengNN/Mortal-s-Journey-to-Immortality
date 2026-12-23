@@ -8,8 +8,8 @@
  * 修改后直接刷新 attire/index.html 即可，无需构建。
  */
 window.ATTIRE_DATA = {
-  updated: "2026-12-19",
-  version: 1,
+  updated: "2026-12-23",
+  version: 2,
   intro: "袍服不必多，贵在合身、合色、合心。此处只记成衣尺寸、候选与搭配；不陈真人试衣影像，不录身体围度。",
   benchmark: {
     id: "d3303",
@@ -17,7 +17,7 @@ window.ATTIRE_DATA = {
     code: "D3303",
     garment: { chest: 122, shoulder: 50, length: 73, sleeve: 65 },
     feel: "胸围略有余量，坐下时前片微鼓；肩宽合适；袖长刚及腕、略偏短。",
-    anchorNote: "这一件已购且不退货，作为全阁成衣尺寸的实穿锚点。所有差值均为成衣尺寸之差，不是身体围度。"
+    anchorNote: "这一件已购且不退货，作为全阁成衣尺寸的实穿锚点。D3305 M 也已购，实穿反馈：穿着还可以，挺帅的。所有差值均为成衣尺寸之差，不是身体围度。"
   },
   fitRanges: [
     {
@@ -148,19 +148,19 @@ window.ATTIRE_DATA = {
       size: "M",
       type: "加厚棉服",
       price: "¥169",
-      priceNote: "包邮 · 有货 · 建议先试",
-      status: "shortlist",
+      priceNote: "已购 · 实穿挺帅",
+      status: "owned",
       swatch: "sw-d3305",
       thumb: "assets/products/d3305.jpg",
       palette: "燕麦灰咖 / 灰褐",
       finish: "哑光 · 连帽绗缝",
       measures: { chest: 116, shoulder: 48, length: 73, sleeve: 67 },
-      fitLabel: "更收一档 · 袖长更合意",
-      fitNote: "胸围 116 比基准收 6cm、肩 48 略窄，可能更利落；袖 67 更合意，叠厚衣可能紧。配棕褐裤 / 黑裤出彩，配铁灰裤最挑状态；黄点见图9，¥169 偏贵。",
-      beauty: 7.5,
+      fitLabel: "已购 · 实穿挺帅",
+      fitNote: "已购实穿：穿着还可以，挺帅的。胸围 116 比基准收 6cm、肩 48 略窄，实际可穿；袖 67 更合意。配棕褐裤 / 黑裤出彩，配铁灰裤最挑状态；黄点见图9。",
+      beauty: 8.5,
       pairing: 7.5,
-      rec: 6.5,
-      facts: ["棉服", "黄点图9", "¥169 偏高", "配棕褐 / 黑裤佳"]
+      rec: 8.0,
+      facts: ["已购 · 实穿挺帅", "配棕褐 / 黑裤佳", "注意图9黄点", "棉服"]
     },
     {
       id: "amor-brown",
@@ -459,7 +459,7 @@ window.ATTIRE_DATA = {
       {
         itemId: "d3305",
         name: "DKNY D3305 灰咖棉服",
-        status: "shortlist",
+        status: "owned",
         meta: "最挑裤色 · 暖棕 / 黑最强",
         swatch: "sw-d3305",
         cells: {
