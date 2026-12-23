@@ -9,7 +9,7 @@
  */
 window.ATTIRE_DATA = {
   updated: "2026-12-23",
-  version: 2,
+  version: 3,
   intro: "袍服不必多，贵在合身、合色、合心。此处只记成衣尺寸、候选与搭配；不陈真人试衣影像，不录身体围度。",
   benchmark: {
     id: "d3303",
@@ -104,19 +104,19 @@ window.ATTIRE_DATA = {
       size: "XL",
       type: "加厚棉服",
       price: "¥99",
-      priceNote: "包邮 · 有货",
-      status: "shortlist",
+      priceNote: "曾购 · 试穿后退货",
+      status: "reject",
       swatch: "sw-guess",
       thumb: "assets/products/guess.jpg",
       palette: "墨黑 → 雾灰 → 月白",
       finish: "渐变 · 哑光羽绒感",
       measures: { chest: 124, shoulder: 49, length: 75, sleeve: 69 },
-      fitLabel: "肩线略收 · 袖长 +4",
-      fitNote: "胸围比基准大 2，可能仍略松；肩线略收，袖长 +4 更舒服。三色裤装里最灵活。印迹见图9，白色下摆易脏。",
-      beauty: 8.8,
+      fitLabel: "材质松垮 · 已退货",
+      fitNote: "实穿反馈：衣服材质不行，整件松垮垮的，整体感觉一般；款式还可以。买回试穿后退货。此前看中的三裤配色与渐变设计，实际没有转化成上身质感。",
+      beauty: 8.0,
       pairing: 9.2,
-      rec: 8.0,
-      facts: ["棉服", "印迹图9", "三裤最百搭", "当前首选候选"]
+      rec: 3.0,
+      facts: ["曾购 · 已退货", "材质松垮", "款式还可以", "三裤配色百搭"]
     },
     {
       id: "spyder-black",
@@ -126,19 +126,19 @@ window.ATTIRE_DATA = {
       size: "M（按 M 数据）",
       type: "加厚棉服",
       price: "¥199",
-      priceNote: "包邮 · 缺袖标 · 需确认 M 在售",
-      status: "shortlist",
+      priceNote: "曾购 · 试穿后退货",
+      status: "reject",
       swatch: "sw-spyder",
       thumb: "assets/products/spyder.jpg",
       palette: "玄黑 / 同色暗纹",
       finish: "哑光 · 机能连帽",
       measures: { chest: 120, shoulder: 50, length: 75, sleeve: 70 },
-      fitLabel: "M 最对路 · 袖长 +5",
-      fitNote: "按 M：胸围比基准少 2、肩宽相同，袖长 70 正好补短袖；纸面最符合修正后的选码观感。缺袖标见图8；S 标注已出，需确认 M 在售。",
-      beauty: 8.0,
+      fitLabel: "内里起球 · 手感不佳",
+      fitNote: "实穿反馈：款式还是蛮帅的，但内里材质感觉有点起球，手感也不太行，买回试穿后退货。此前纸面尺码合适与缺袖标的顾虑，最后都让位于实际质感。",
+      beauty: 8.3,
       pairing: 7.8,
-      rec: 7.0,
-      facts: ["棉服", "缺袖标图8", "M 需确认", "袖标可缺，尺码不可错"]
+      rec: 3.5,
+      facts: ["曾购 · 已退货", "内里疑似起球", "手感不佳", "款式蛮帅"]
     },
     {
       id: "d3305",
@@ -417,7 +417,7 @@ window.ATTIRE_DATA = {
       {
         itemId: "guess-gradient",
         name: "GUESS 黑白渐变棉服",
-        status: "shortlist",
+        status: "reject",
         meta: "最灵活 · 冷色 / 暖色 / 黑都能接住",
         swatch: "sw-guess",
         cells: {
@@ -445,7 +445,7 @@ window.ATTIRE_DATA = {
       {
         itemId: "spyder-black",
         name: "SPYDER 黑连帽棉服",
-        status: "shortlist",
+        status: "reject",
         meta: "最安全底色 · 但深裤易闷",
         swatch: "sw-spyder",
         cells: {
