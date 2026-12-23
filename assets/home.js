@@ -5,7 +5,7 @@
   var S = window.SUMMARY_DATA || {};
 
   /* 兼容拆分前的旧锚点链接：index.html#log → logs.html 等 */
-  var legacy = { '#log': 'logs.html', '#food': 'food.html', '#wander': 'wander.html', '#body': 'body.html' };
+  var legacy = { '#log': 'logs.html', '#food': 'food.html', '#wander': 'wander.html', '#body': 'body.html', '#letter': 'letter.html' };
   if (legacy[location.hash]) {
     location.replace(legacy[location.hash]);
     return;
