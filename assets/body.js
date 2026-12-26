@@ -106,7 +106,15 @@
     }
   }
 
-  var latestBmi = bmiOf(latestWeight, latestHeight);
+  var latestRecord = measures.length ? measures[0] : null;
+  var latestRecordedBmi = latestRecord ? positive(latestRecord.bmi) : null;
+  var latestBmi = latestRecordedBmi !== null ? latestRecordedBmi : bmiOf(latestWeight, latestHeight);
+  var latestBmiStatus = '';
+  if (latestRecord && latestRecord.composition && latestRecord.composition.assessments) {
+    latestBmiStatus = latestRecord.composition.assessments.bmi || '';
+  }
+  var latestBmiSub = latestBmi === null ? '待身高体重齐全'
+    : (latestRecordedBmi !== null ? '体脂秤读数' + (latestBmiStatus ? ' · ' + latestBmiStatus : '') : '按最新读数');
   var weightSub = '尚未录入';
   if (latestWeight !== null) {
     weightSub = latestWeightDate || '最新一笔';
@@ -117,8 +125,7 @@
     + statCard('最新身高', latestHeight === null ? null : fmt(latestHeight), 'cm',
       latestHeight === null ? '尚未录入' : '录于 ' + (latestHeightDate || '—'))
     + statCard('最新体重', latestWeight === null ? null : fmt(latestWeight), 'kg', weightSub)
-    + statCard('BMI', latestBmi === null ? null : latestBmi.toFixed(1), '',
-      latestBmi === null ? '待身高体重齐全' : '按最新读数')
+    + statCard('BMI', latestBmi === null ? null : latestBmi.toFixed(1), '', latestBmiSub)
     + statCard('称量记录', String(measurements.length), '笔',
       measures.length ? '最近 ' + (measures[0].d || '—') : '尚未录入');
   byId('bodyStats').innerHTML = statsHtml;
@@ -147,7 +154,8 @@
     measures.forEach(function (m, index) {
       var mh = positive(m.height), mw = positive(m.weight);
       var bmiHeight = mh !== null ? mh : heightAsOf(m.d);
-      var mBmi = bmiOf(mw, bmiHeight);
+      var mBmi = positive(m.bmi);
+      if (mBmi === null) mBmi = bmiOf(mw, bmiHeight);
       var olderWeight = previousWeight(measures, index);
       var delta = (mw !== null && olderWeight !== null) ? signed(mw - olderWeight, 1) : null;
       var changeCell = delta === null
@@ -167,6 +175,86 @@
   byId('bodyMeasureCount').textContent = measures.length
     ? '共 ' + measures.length + ' 笔 · 最近 ' + (measures[0].d || '—')
     : '尚无记录';
+
+  /* ---------- 体测录：最近一次带体成分的称量 ---------- */
+  var latestCompRecord = null;
+  for (var ci = 0; ci < measures.length; ci++) {
+    if (measures[ci].composition && typeof measures[ci].composition === 'object') {
+      latestCompRecord = measures[ci];
+      break;
+    }
+  }
+  var compEl = byId('bodyComposition');
+  if (compEl && latestCompRecord) {
+    var c = latestCompRecord.composition;
+    var ca = c.assessments || {};
+    function compTone(status) {
+      if (status === '标准') return 'is-good';
+      if (status === '优') return 'is-fine';
+      return 'is-warn';
+    }
+    function compCard(label, value, unit, status, sub) {
+      if (value === null || value === '' || typeof value === 'undefined') return '';
+      var tag = status ? '<span class="body-comp-tag ' + compTone(status) + '">' + XX.esc(status) + '</span>' : '';
+      return '<div class="body-comp-item">'
+        + '<div class="body-comp-top"><span class="body-comp-label">' + XX.esc(label) + '</span>' + tag + '</div>'
+        + '<div class="body-comp-value">' + XX.esc(String(value))
+        + (unit ? '<span class="body-comp-unit">' + XX.esc(unit) + '</span>' : '') + '</div>'
+        + (sub ? '<div class="body-comp-sub">' + XX.esc(sub) + '</div>' : '')
+        + '</div>';
+    }
+    function compInt(value) {
+      var n = num(value);
+      if (n === null) return '';
+      return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    }
+    var compCards = ''
+      + compCard('体脂率', fmt(c.bodyFatPct, 1), '%', ca.bodyFat, '标准范围 17.0–22.0%')
+      + compCard('肌肉', fmt(c.muscleKg, 1), 'kg', ca.muscle,
+        num(c.muscleKg) === null ? '' : 'App 读数 ' + fmt(num(c.muscleKg) * 2, 1) + ' 斤')
+      + compCard('水分', fmt(c.waterPct, 1), '%', ca.water, '标准范围 55.0–65.1%')
+      + compCard('蛋白质', fmt(c.proteinPct, 1), '%', ca.protein, '')
+      + compCard('骨量', fmt(c.boneKg, 2), 'kg', ca.bone,
+        num(c.boneKg) === null ? '' : 'App 读数 ' + fmt(num(c.boneKg) * 2, 1) + ' 斤')
+      + compCard('基础代谢', compInt(c.bmrKcal), '千卡', ca.bmr,
+        num(c.bmrStandardKcal) === null ? '' : '标准 ' + compInt(c.bmrStandardKcal) + ' 千卡')
+      + compCard('内脏脂肪', fmt(c.visceralFat, 0), '级', ca.visceralFat, 'App 提示需降至 9 级以内')
+      + compCard('身体年龄', fmt(c.bodyAge, 0), '岁', '', '');
+    var trend = c.trend || {};
+    function trendBit(label, value) {
+      var n = num(value);
+      if (n === null) return '';
+      var arrow = n < 0 ? '↓' : (n > 0 ? '↑' : '—');
+      return '<span>' + XX.esc(label) + ' <b>' + arrow + fmt(Math.abs(n), 1) + ' 斤</b></span>';
+    }
+    var trendBits = trendBit('体重', trend.weightJin) + trendBit('体脂', trend.bodyFatJin) + trendBit('肌肉', trend.muscleJin);
+    var compFooter = '';
+    if (trendBits) {
+      compFooter += '<div class="body-comp-trend"><span class="body-comp-foot-label">较 '
+        + XX.esc(String(trend.compareDate || '上次').replace(/^\d{4}-/, '')) + '</span>' + trendBits + '</div>';
+    }
+    var metaBits = '';
+    if (num(c.idealWeightKg) !== null) {
+      metaBits += '<span>理想体重 <b>' + XX.esc(fmt(c.idealWeightKg, 1)) + ' kg</b>（'
+        + XX.esc(fmt(num(c.idealWeightKg) * 2, 1)) + ' 斤）</span>';
+    }
+    if (c.bodyType) metaBits += '<span>体型 <b>' + XX.esc(c.bodyType) + '</b></span>';
+    if (metaBits) compFooter += '<div class="body-comp-meta">' + metaBits + '</div>';
+
+    var compMeta = [];
+    if (latestCompRecord.d) {
+      compMeta.push(XX.esc(latestCompRecord.d) + (latestCompRecord.time ? ' ' + XX.esc(latestCompRecord.time) : ''));
+    }
+    if (num(c.score) !== null) compMeta.push('身体得分 <strong>' + XX.esc(fmt(c.score, 0)) + '</strong>');
+    var compHtml = ''
+      + '<div class="body-panel-head"><span class="body-panel-title">体测录 · 最近一次</span>'
+      + '<span class="body-count body-comp-head-meta">' + compMeta.join(' · ') + '</span></div>'
+      + '<div class="body-comp-grid">' + compCards + '</div>'
+      + (compFooter ? '<div class="body-comp-footer">' + compFooter + '</div>' : '')
+      + (latestCompRecord.note ? '<div class="body-note">' + XX.esc(latestCompRecord.note) + '</div>' : '');
+    compEl.innerHTML = compHtml;
+    compEl.hidden = false;
+  }
 
   /* ---------- 锻体志 ---------- */
   var exerciseDays = {};

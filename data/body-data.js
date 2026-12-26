@@ -1,2 +1,2 @@
 /* 自动生成：由 tools/build-data-slices.js 从 data.js 只读切片而来；请勿手改。 */
-window.BODY_DATA = {"measurements":[],"exercise":[]};
+window.BODY_DATA = {"measurements":[{"d":"2026-12-26","time":"08:53","weight":73.6,"bmi":24,"composition":{"score":83,"waterPct":54.2,"bmrKcal":1597,"bmrStandardKcal":1692,"visceralFat":10,"bodyFatPct":20.9,"muscleKg":55.2,"proteinPct":20.7,"boneKg":2.95,"bodyAge":25,"idealWeightKg":66.5,"bodyType":"标准型","assessments":{"water":"不足","bmr":"未达标","visceralFat":"偏高","bmi":"偏高","bodyFat":"标准","muscle":"标准","protein":"优","bone":"标准"},"trend":{"compareDate":"2026-12-25","weightJin":-2.1,"bodyFatJin":-0.6,"muscleJin":-0.5}},"note":"体脂秤读数；BMI 偏高但体脂率未超标，App 提示不能仅凭 BMI 判断。"}],"exercise":[]};

@@ -48,9 +48,11 @@
     <h3>肉身箓</h3>
     <span class="suben">MEASUREMENT LEDGER</span>
   </div>
-  <p class="subdesc reveal">身高与体重的称量记录；最新读数与变化一眼可见。</p>
+  <p class="subdesc reveal">身高、体重与体脂秤体测记录；最新读数与变化一眼可见。</p>
 
   <div class="body-stats reveal" id="bodyStats" aria-label="身体数据概览"></div>
+
+  <div class="body-panel body-composition reveal" id="bodyComposition" hidden></div>
 
   <div class="body-panel reveal">
     <div class="body-panel-head">
@@ -72,7 +74,7 @@
         <tbody id="bodyMeasureRows"></tbody>
       </table>
     </div>
-    <div class="body-note">BMI 仅按身高体重计算，供个人记录参考；未写当日身高时沿用此前最近一笔。</div>
+    <div class="body-note">BMI 优先采用体脂秤读数，未记录时按身高体重计算；未写当日身高时沿用此前最近一笔。体测细项为体脂秤 App 的读数与提示，仅供个人记录参考。</div>
   </div>
 
   <div class="subhead reveal">
@@ -110,7 +112,7 @@
   <div class="motto">大道三千 · 吾只取一瓢饮</div>
   <div class="mini-seal2">仙途</div>
   <a class="footer-home" href="index.html">← 回卷首目录</a>
-  <div class="src">数据源：肉身账（身高 · 体重 · 锻体）· 人生日志（2023–2026）· 武汉美食地图（探店版）· 云游足迹（舆图示意）<br>凡人修仙传 · 吾之仙途 —— 记于红尘</div>
+  <div class="src">数据源：肉身账（身高 · 体重 · 体测 · 锻体）· 人生日志（2023–2026）· 武汉美食地图（探店版）· 云游足迹（舆图示意）<br>凡人修仙传 · 吾之仙途 —— 记于红尘</div>
 </footer>
 
 <script src="data/body-data.js"></script>

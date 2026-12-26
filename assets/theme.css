@@ -470,3 +470,41 @@ nav .links a{white-space:nowrap}
   nav .links{gap:2px}
   nav .links a{padding:6px 6px}
 }
+
+/* ===== 卷四 · 体测录（体脂秤细项） ===== */
+.body-composition{margin-bottom:16px}
+.body-composition[hidden]{display:none}
+.body-composition .body-panel-head{flex-wrap:wrap;row-gap:3px}
+.body-comp-head-meta{color:var(--dim)}
+.body-comp-head-meta strong{font-family:var(--font-kai);font-weight:normal;font-size:15px;color:var(--gold-hi);letter-spacing:1px;margin-left:2px}
+.body-comp-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:16px 18px 6px}
+.body-comp-item{min-height:106px;padding:12px 14px 10px;border:1px solid rgba(91,131,151,.23);border-radius:10px;
+  background:linear-gradient(155deg,rgba(24,37,50,.86),rgba(14,21,29,.8))}
+.body-comp-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:23px}
+.body-comp-label{font-family:var(--font-kai);font-size:12.5px;letter-spacing:2px;color:var(--dim);white-space:nowrap}
+.body-comp-tag{flex:none;font-family:var(--font-kai);font-size:10.5px;line-height:1.55;padding:0 7px;border:1px solid;
+  border-radius:999px;letter-spacing:1px;white-space:nowrap}
+.body-comp-tag.is-warn{color:#e6a18a;border-color:rgba(217,102,79,.42);background:rgba(179,64,46,.17)}
+.body-comp-tag.is-good{color:#a9cbb8;border-color:rgba(124,172,148,.4);background:rgba(74,123,104,.15)}
+.body-comp-tag.is-fine{color:var(--gold-hi);border-color:rgba(200,163,95,.42);background:rgba(200,163,95,.12)}
+.body-comp-value{font-family:var(--font-kai);font-size:29px;line-height:1.35;letter-spacing:.5px;color:var(--gold-hi);
+  margin:1px 0;white-space:nowrap}
+.body-comp-unit{font-family:var(--font-song);font-size:11.5px;color:var(--dim);letter-spacing:.5px;margin-left:5px}
+.body-comp-sub{font-size:10.5px;line-height:1.65;letter-spacing:.2px;color:var(--faint)}
+.body-comp-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;
+  padding:9px 18px 10px;border-top:1px solid rgba(91,131,151,.14)}
+.body-comp-trend,.body-comp-meta{display:flex;flex-wrap:wrap;align-items:center;gap:5px 14px}
+.body-comp-foot-label{font-family:var(--font-kai);font-size:11.5px;letter-spacing:1.6px;color:var(--dim)}
+.body-comp-trend span:not(.body-comp-foot-label),.body-comp-meta span{font-size:11.5px;letter-spacing:.4px;color:var(--dim)}
+.body-comp-trend b,.body-comp-meta b{font-family:var(--font-kai);font-weight:normal;color:var(--gold-hi);letter-spacing:.3px}
+.body-composition .body-note{padding-top:9px}
+
+@media (max-width:760px){
+  .body-comp-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:14px 14px 6px}
+  .body-comp-item{padding:11px 12px 10px}
+  .body-comp-value{font-size:28px}
+  .body-comp-footer{padding:9px 14px 10px}
+}
+@media (max-width:360px){
+  .body-comp-grid{grid-template-columns:1fr}
+}
